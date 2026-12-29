@@ -20,7 +20,7 @@ The installer retrieves and checks the exact source commit, the Common submodule
 With the development tools installed, the following command builds and validates a local package without installing anything.
 
 ```sh
-bash clock-chinese-time-1.0.12-native-installer.run --build-only --output ./packages
+bash clock-chinese-time-1.0.13-native-installer.run --build-only --output ./packages
 ```
 
 Normal installation runs from an ordinary account. It can use apt and sudo to provide missing build tools and install the resulting package. The operating system worker can supply `--system-package-mode`. Use `--jobs N` to choose build parallelism. The installer needs network access. The installed module works offline.
@@ -28,3 +28,11 @@ Normal installation runs from an ordinary account. It can use apt and sudo to pr
 ## Release checks
 
 The workflow checks out the pinned revision and runs the generated installer against it. It checks the portable and native Debian payloads and installs them under a temporary dpkg root. It verifies ownership, file digests, upgrades and removal in both orders. Only a successful run on main can publish a release. The preview artifact includes the portable archive, the native installer and the machine-readable contract.
+
+## Regenerating the manual
+
+This step is for documentation authors. Ordinary builds and installations use the checked-in PDF and require no new tools. The authoring workstation needs the pinned Common submodule, jq, Ghostscript, Fontconfig, FontTools, Noto Sans CJK SC, Inkscape, qpdf and Poppler utilities.
+
+From the repository root, run `bash docs/render-guide.sh`. It calls the pinned Common renderer on [GUIDE.json](GUIDE.json) and places [the diagram](ILLUSTRATION.svg) in the reserved space. It checks the page count, text boundaries, PDF structure and diagram labels. Review `build/GUIDE.pdf` at full size, including the twelve branch names, their local start times and the two readings across midnight.
+
+After reviewing the page, copy it to `docs/GUIDE.pdf` and run `bash tools/refresh-inputs.sh`. Check the changed hashes and run `make check`. Packaging uses Common's guide helper and compares the result byte for byte with the reviewed PDF.

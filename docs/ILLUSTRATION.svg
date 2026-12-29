@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595pt" height="842pt" viewBox="0 0 595 842"
+     font-family="Noto Sans CJK SC" fill="#20334e">
+  <title>The twelve Earthly Branches in local time</title>
+  <desc>Each interval starts at the listed hour and continues to the next start. Zǐ crosses midnight.</desc>
+  <rect x="435" y="99" width="105" height="541" fill="#edf3f7"/>
+  <rect x="435" y="99" width="105" height="32" fill="#20334e"/>
+  <g fill="#fff" font-size="9">
+    <text x="441" y="119">BRANCH</text><text x="534" y="119" text-anchor="end">START</text>
+  </g>
+  <rect x="435" y="131" width="105" height="42" fill="#c4ede9"/>
+  <path d="M441,173 H534 M441,216 H534 M441,258 H534 M441,301 H534 M441,343 H534
+           M441,385 H534 M441,428 H534 M441,470 H534 M441,513 H534 M441,555 H534
+           M441,598 H534" fill="none" stroke="#c8d8e4" stroke-width=".7"/>
+  <g font-size="11">
+    <text x="441" y="156">子 Zǐ</text><text x="534" y="156" text-anchor="end">23:00</text>
+    <text x="441" y="199">丑 Chǒu</text><text x="534" y="199" text-anchor="end">01:00</text>
+    <text x="441" y="241">寅 Yín</text><text x="534" y="241" text-anchor="end">03:00</text>
+    <text x="441" y="284">卯 Mǎo</text><text x="534" y="284" text-anchor="end">05:00</text>
+    <text x="441" y="326">辰 Chén</text><text x="534" y="326" text-anchor="end">07:00</text>
+    <text x="441" y="368">巳 Sì</text><text x="534" y="368" text-anchor="end">09:00</text>
+    <text x="441" y="411">午 Wǔ</text><text x="534" y="411" text-anchor="end">11:00</text>
+    <text x="441" y="453">未 Wèi</text><text x="534" y="453" text-anchor="end">13:00</text>
+    <text x="441" y="496">申 Shēn</text><text x="534" y="496" text-anchor="end">15:00</text>
+    <text x="441" y="538">酉 Yǒu</text><text x="534" y="538" text-anchor="end">17:00</text>
+    <text x="441" y="581">戌 Xū</text><text x="534" y="581" text-anchor="end">19:00</text>
+    <text x="441" y="623">亥 Hài</text><text x="534" y="623" text-anchor="end">21:00</text>
+  </g>
+  <rect x="55" y="657" width="485" height="120" fill="#20334e"/>
+  <g text-anchor="middle" fill="#fff">
+    <text x="297.5" y="678" font-size="12">One branch across midnight</text>
+    <g font-size="15" fill="#8ce8e0">
+      <text x="190" y="703">23:30   子初</text>
+      <text x="405" y="703">00:30   子正</text>
+    </g>
+    <path d="M84,721 H511" stroke="#cfdeed" stroke-width="1.4" fill="none"/>
+    <g fill="#ffbe50"><circle cx="84" cy="721" r="3.6"/><circle cx="297.5" cy="721" r="3.6"/>
+      <circle cx="511" cy="721" r="3.6"/></g>
+    <g font-size="10.5" fill="#cfdeed">
+      <text x="84" y="741">23:00</text><text x="297.5" y="741">00:00</text><text x="511" y="741">01:00</text>
+    </g>
+    <g font-size="12">
+      <text x="190" y="762">Zǐ, first half</text><text x="405" y="762">Zǐ, second half</text>
+    </g>
+  </g>
+</svg>

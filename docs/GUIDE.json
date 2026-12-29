@@ -1,13 +1,12 @@
 {
   "title": "Traditional Chinese Double-Hour Clock",
-  "intro": "The twelve Earthly Branches divide a local day into two-hour intervals. Zǐ begins at 23:00 and continues through midnight.",
-  "structure": "Zǐ 23:00–01:00, Chǒu 01:00–03:00, Yín 03:00–05:00, Mǎo 05:00–07:00, Chén 07:00–09:00, Sì 09:00–11:00, Wǔ 11:00–13:00, Wèi 13:00–15:00, Shēn 15:00–17:00, Yǒu 17:00–19:00, Xū 19:00–21:00 and Hài 21:00–23:00. Each interval includes its start and excludes its end.",
-  "example": "At 23:30 the clock reads 子初 (Zǐ, first half). At 00:30 it reads 子正 (Zǐ, second half). Turning seconds off shows the whole branch. Turning seconds on shows the hour within the pair. Vertical mode puts the label underneath the branch.",
-  "history": "The Earthly Branches give this clock its twelve traditional names.",
-  "model": "Use the hour in local civil time. Odd hours begin a pair and even hours complete it. A branch changes every two hours. Fine mode changes hourly. The timer rounds the delay up to the next millisecond.",
-  "limits": "The application supplies the instant and civil UTC offset, including daylight saving. Geographic location and historical solar observations play no role.",
+  "intro": "Each of the twelve Earthly Branches names two hours of local time.",
+  "structure": "An odd-numbered hour starts a branch. The next starts its second half. Vertical mode puts the branch above its label.",
+  "example": "At 23:30 and 00:30 the branch is the same. With seconds on, the label changes at midnight from first half to second half.",
+  "history": "The names follow the traditional order of the Earthly Branches. The first branch spans midnight.",
+  "model": "With seconds off, the reading changes every two hours. With seconds on, it changes hourly.",
+  "limits": "The application supplies local civil time, including daylight saving. The clock uses no solar observations.",
   "sources": [
-    "https://github.com/Infiltrator-Projects/Clock-Chinese-Time/blob/main/docs/MODEL.md",
-    "https://github.com/Infiltrator-Projects/Clock-Chinese-Time/blob/main/src/clock.hpp"
+    "Clock-Chinese-Time, docs/MODEL.md and tests/labels.tsv"
   ]
 }

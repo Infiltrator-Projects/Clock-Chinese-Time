@@ -42,6 +42,10 @@ The default build produces `build/Traditional Chinese Double-Hour Clock.so`. [Te
 
 Use `make deb` for portable amd64 or `make native-deb` for a local CPU build with two-pass profile feedback. From a clean checkout with an empty `dist/` directory, `make release` creates the portable package and an installer that fetches the exact source revisions. The installer supports `--build-only`. [Packaging and installation](docs/PACKAGING.md).
 
+## Illustrated manual
+
+The pinned Common renderer generates the manual from [GUIDE.json](docs/GUIDE.json). The [illustration](docs/ILLUSTRATION.svg) shows the twelve branch names, their local start times and the two readings across midnight. Both packages include the same reviewed [PDF](docs/GUIDE.pdf). The [authoring tools](docs/PACKAGING.md#regenerating-the-manual) are only needed to edit the guide.
+
 ## Licence
 
 [GPL-3.0-or-later](LICENSE).
