@@ -1,52 +1,47 @@
 # Traditional Chinese Double-Hour Clock
 
-**InfiltratorOS clock resource** · **Stable ID:** `chinese-time` · **Module:** `Traditional Chinese Double-Hour Clock.so`
+This InfiltratorOS clock displays the twelve Earthly Branches using local civil time. Each branch lasts two hours. The first, Zǐ, begins at 23:00 and continues through midnight.
 
-Twelve Earthly Branch double-hours derived from local civil time.
+| Local time | Whole branch | First or second hour | Chinese fine display |
+| --- | --- | --- | --- |
+| 22:59 | Hài hour | Hài, second half | 亥正 |
+| 23:00 | Zǐ hour | Zǐ, first half | 子初 |
+| 00:00 | Zǐ hour | Zǐ, second half | 子正 |
+| 01:00 | Chǒu hour | Chǒu, first half | 丑初 |
 
-**Historical scope/accuracy:** Modern offset-based time, not historical longitude-observation reconstruction.
+The host's **seconds** setting selects the finer reading. Each half lasts one ordinary hour. Vertical layout places the descriptive text below the branch.
 
-**Intended installation:** `/System/Resources/Clocks/Traditional Chinese Double-Hour Clock.so` (case-sensitive)
+[Illustrated guide](docs/GUIDE.pdf) · [Comparison with 1.0.11](docs/COMPARISON.md) · [Engineering documentation](docs/README.md)
 
-The clock owns both its notation and next-visible-tick scheduling. It does not require user-supplied geographic coordinates for its stated model. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
+## Integration
 
-## Status
+| Property | Value |
+| --- | --- |
+| Stable ID | `chinese-time` |
+| Interface | Common clock provider v1, two C entry points |
+| Implementation | C++20 with fixed storage and integer arithmetic |
+| Module | `/System/Resources/Clocks/Traditional Chinese Double-Hour Clock.so` |
+| Guide | `/System/Resources/Documentation/Clock-Chinese-Time.pdf` |
 
-**Independent source, native installation and releases.** This repository contains the implementation of `chinese-time`, the supporting code it needs, a one-provider `Makefile` and focused regression fixtures. The initial extraction was based on Common 1.19.78; current builds link the authoritative Common submodule pinned by the Makefile.
+The application supplies a signed microsecond timestamp, the current civil UTC offset in seconds, a language and the layout. The clock supplies the reading and the delay until the next visible change. Recalculate when the offset changes. The module has no imported symbols or shared library requirements. It uses no locale files, ICU, network access or geographic location.
 
-Run `make` to produce `build/Traditional Chinese Double-Hour Clock.so` and `make check` to run this provider's checks. The pinned Common submodule is required. Independent releases now provide a portable amd64 Debian package, a lightweight hardware-native network installer; GitHub supplies the automatic tag source ZIP. The original Common source is retained.
+## Build and test
 
-See [source provenance and build details](SOURCE.md), [source manifest](SOURCE-MANIFEST.json) and [recorded validation](VALIDATION-RESULTS.json).
+On Linux use GNU Make, Bash, Git, matching GCC and G++ with C++20 and LTO, binutils and Debian package tools. The unchanged Common 1.19.98 submodule supplies the ABI headers, generic arithmetic and shared checks at build time.
 
-## Documentation
+```sh
+git submodule update --init --depth 1 -- common
+make -j4 check
+make -j4 audit-authorities
+make -j4 sanitise
+```
 
-- [Model and evidence](docs/MODEL.md)
-- [Architecture and ownership](docs/ARCHITECTURE.md)
-- [Validation requirements](docs/VALIDATION.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Documentation index](docs/README.md)
+The default build produces `build/Traditional Chinese Double-Hour Clock.so`. [Test scope and reproduction](docs/VALIDATION.md).
 
-## Existing authoritative sources
+## Packages
 
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
+Use `make deb` for portable amd64 or `make native-deb` for a local CPU build with two-pass profile feedback. From a clean checkout with an empty `dist/` directory, `make release` creates the portable package and an installer that fetches the exact source revisions. The installer supports `--build-only`. [Packaging and installation](docs/PACKAGING.md).
 
-## Independent forensic audit
+## Licence
 
-See [audit findings](docs/FORENSIC-AUDIT.md) for corrections, numerical-model limits and unresolved authority disagreements. A successful build is not a historical-accuracy certificate.
-
-## Release and installation
-
-Run `make release` to qualify and create exactly two uploaded assets in `dist/`: a portable amd64 `.deb` and a text-only `-native-installer.run`. Linux releases are built and installed by GitHub Actions before publication.
-
-Run the downloaded `.run --profile aggressive` as an ordinary user. It provisions missing build prerequisites, compiles for the local CPU with `-O3`, LTO and measured two-pass PGO, checks the final module, then installs a native Debian package through sudo. InfiltratorOS invokes `--profile aggressive --system-package-mode` from its serialized installation worker. `--build-only --output DIRECTORY` qualifies a native package without installing it.
-
-Each package owns only this provider and its passive documentation. Its `Replaces` declaration transfers this module from `infiltrator-calendar-resources` on existing machines; other modules and Common source remain intact. Native package versions use `+native1` so a same-version generic package does not replace a local optimized build. See [packaging details](docs/PACKAGING.md).
-
-## User manual
-
-The installed PDF is generated from [docs/GUIDE.json](docs/GUIDE.json) using the pinned Common renderer. The package owns only its native clock module and this manual. Engineering records remain in GitHub.
-
+[GPL-3.0-or-later](LICENSE).

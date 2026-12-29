@@ -1,40 +1,9 @@
-# Traditional Chinese Double-Hour Clock — source copy record
+# Source and provenance
 
-This repository now contains its own implementation of provider `chinese-time`, its required supporting C code and headers, a one-provider build, and copy-regression fixtures.
+The baseline for the C++20 implementation is [Clock-Chinese-Time 1.0.11](https://github.com/Infiltrator-Projects/Clock-Chinese-Time/tree/44f34318e9dd5aa3dd36ef98f1ecec146a4da034). Its [historical manifest](https://github.com/Infiltrator-Projects/Clock-Chinese-Time/blob/44f34318e9dd5aa3dd36ef98f1ecec146a4da034/SOURCE-MANIFEST.json) records the extraction from Common 1.19.78 and the original comparison of 608 observations. The original source was `resources/temporal/src/clocks/chinese-time-clock.c` at [8d606621](https://github.com/Infiltrator-Projects/Libraries/tree/8d60662114e3052380f6f88ad3cacd9732ae7131).
 
-## Origin and scope
+The current [manifest](SOURCE-MANIFEST.json) lists the implementation and actual build pin. The [Common 1.19.98 revision](https://github.com/Infiltrator-Projects/Libraries/tree/d86d4861c71677421f9e2ce2eb9899d02f3164ed) matches the 1.0.11 gitlink. No Common sources were changed. The GPL licence, version script, module identity and four fixture files are retained.
 
-- **Source:** [Libraries/Common 1.19.78](https://github.com/Infiltrator-Projects/Libraries/tree/8d60662114e3052380f6f88ad3cacd9732ae7131).
-- **Source revision:** `8d60662114e3052380f6f88ad3cacd9732ae7131`.
-- **Original entry:** `resources/temporal/src/clocks/chinese-time-clock.c`.
-- **Local entry:** `src/provider.c`.
-- **Output:** `Traditional Chinese Double-Hour Clock.so`.
-- **Native resource path:** `/System/Resources/Clocks/Traditional Chinese Double-Hour Clock.so`.
-- **Original Common code:** retained unchanged. The original extraction was a copy, not a removal. Independent packaging now transfers only this installed module through dpkg; Common source remains retained.
+The clock model, vocabulary, formatting and test oracle belong to this repository. The ABI adapter, benchmark harness, build and release machinery adapt the project's [Clock-Standard-12 C++20 work](https://github.com/Infiltrator-Projects/Clock-Standard-12/tree/46edc203e861193c16e462901d42e77243c9112f) for this resource. The two clocks build independently.
 
-Combined source files were selected for this provider and split by keeping its existing operations, data and required helper definitions. Inactive provider branches and unreachable definitions were removed. Shared arithmetic, formatting, localization and runtime-bridge helpers are intentionally copied into every repository that needs them. The local build uses only this repository's source and platform dependencies; it does not fetch or link a Common checkout/archive.
-
-Public Common ABI headers retain compatibility declarations. Those declarations do not install or implement the other providers. The built module exports only its metadata entry and its `clock` operation-table entry. Existing notices and the original GPL license are retained.
-
-`SOURCE-MANIFEST.json` records original paths, original/copy hashes, selected definitions and the build configuration. Its hashes identify this initial extraction; later local edits legitimately change the copied hashes.
-
-## Build and check
-
-Use a C11 compiler, GNU Make, pkg-config and the pinned Common submodule. This clock requires no ICU development package.
-
-```sh
-make
-make check
-```
-
-The build directly creates `build/Traditional Chinese Double-Hour Clock.so`. The clock calculates and formats time locally. See `docs/PACKAGING.md` for the release process.
-
-## Recorded checks
-
-- Independent build with strict C11 warnings treated as errors.
-- Metadata, stable ID, canonical name, callback ABI and export checks.
-- **608** observations matched the original Common-built provider, including applicable conversion, formatting, navigation, timing and invalid-input cases.
-- **84** provider-specific regression fixtures are retained under `tests/`.
-- Common's existing calendar and clock module suites passed against the complete set of 54 independently built copies: **6 calendar tests and 16 clock tests**.
-
-See `VALIDATION-RESULTS.json` for the tested host and exact source revision. This verifies the copy against the existing implementation; it is not an additional historical-fidelity audit or a cross-platform release qualification.
+[Guide text](docs/GUIDE.json) and the [installed page](docs/GUIDE.pdf) describe the same model. The page includes outlined example characters from Noto Sans CJK SC and requires no CJK language pack. Both are tracked inputs. Refresh the input checksums with `bash tools/refresh-inputs.sh` after reviewing intentional source, fixture or guide changes. The build only verifies those checksums.

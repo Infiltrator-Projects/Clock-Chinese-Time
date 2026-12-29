@@ -1,17 +1,13 @@
-# Traditional Chinese Double-Hour Clock — documentation index
+# Traditional Chinese Double-Hour Clock
 
-This repository contains source for exactly one `clock` provider, stable ID `chinese-time`. The Common original is retained.
+[Reading guide](GUIDE.pdf) · [Local-time model and branch table](MODEL.md) · [Measured comparison](COMPARISON.md)
 
-- [Overview](../README.md) — identity, model, current status and source links.
-- [User manual](GUIDE.json) — reading, rules, examples and scope.
-- [Model](MODEL.md) — maintained interpretation and fidelity boundaries.
-- [Architecture](ARCHITECTURE.md) — local source, helpers and native ABI.
-- [Validation](VALIDATION.md) — completed copy checks and remaining qualification.
-- [Roadmap](ROADMAP.md) — copy baseline and later packaging/release work.
-- [Source copy record](../SOURCE.md) — original revision, local build and copying method.
-- [Source manifest](../SOURCE-MANIFEST.json) — file provenance and hashes.
-- [Recorded results](../VALIDATION-RESULTS.json) — exact checks and tested host.
-
-## Independent forensic audit
-
-See [audit findings](FORENSIC-AUDIT.md) for corrections, numerical-model limits and unresolved authority disagreements. A successful build is not a historical-accuracy certificate.
+| For maintainers | Contents |
+| --- | --- |
+| [Architecture](ARCHITECTURE.md) | Interface ownership, storage and failure semantics |
+| [Findings](FORENSIC-AUDIT.md) | Original behaviour and changes in the C++ implementation |
+| [Validation](VALIDATION.md) | Test counts, timing checks and reproduction |
+| [Packages](PACKAGING.md) | Build profiles, installation and release conditions |
+| [Provenance](../SOURCE.md) | Source history, submodule pin and checksums |
+| [Engineering philosophy](PHILOSOPHY.md) | Project requirements |
+| [Roadmap](ROADMAP.md) | Remaining evidence and current limits |

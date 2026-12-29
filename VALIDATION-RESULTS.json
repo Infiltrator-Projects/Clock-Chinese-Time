@@ -1,35 +1,214 @@
 {
-  "source_revision": "8d60662114e3052380f6f88ad3cacd9732ae7131",
-  "source_version": "1.19.78",
-  "date": "2026-10-27",
-  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
-  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
-  "independent_source_build": true,
-  "strict_c11_warnings_as_errors": true,
-  "common_checkout_or_archive_required_by_build": false,
-  "comparison": {
-    "repository": "Clock-Chinese-Time",
-    "compared_observations": 608,
-    "retained_fixtures": 84,
-    "exports": [
-      "infiltratr_temporal_clock_provider_v1",
-      "infiltratr_temporal_resource_metadata_v1"
-    ],
-    "abi_identical": true,
-    "behaviour_identical": true
+  "date": "2026-12-29",
+  "id": "chinese-time",
+  "version": "1.0.12",
+  "baseline": "44f34318e9dd5aa3dd36ef98f1ecec146a4da034",
+  "common": "d86d4861c71677421f9e2ce2eb9899d02f3164ed",
+  "host": "Debian 13 x86-64, Xeon Platinum 8573C, GCC 14.2.0, glibc 2.41",
+  "scope": "Locally built Debian payloads, using verified project trees and the same Common revision. The published 1.0.11 Debian archive was separately checked for behaviour. No desktop session.",
+  "correctness_per_build": {
+    "fixtures": 164,
+    "civil_formats": 358848,
+    "civil_delays": 179424,
+    "offset_formats": 691204,
+    "offset_delays": 345602,
+    "short_buffer_failures_preserved": 306,
+    "concurrent_calls": 160000,
+    "existing_tags": 36,
+    "existing_readings_passed": 3456,
+    "additional_tags": 23,
+    "additional_readings_passed": 2208,
+    "baseline_additional_passed": 624,
+    "dependencies": [],
+    "imports": []
   },
-  "original_module_suites_against_copied_binaries": [
-    {
-      "suite": "test-calendars",
-      "exit": 0,
-      "passed_tests": 6
-    },
-    {
-      "suite": "test-clocks",
-      "exit": 0,
-      "passed_tests": 16
+  "local_checks": {
+    "asan": "passed with leak detection off under tracer",
+    "ubsan": "passed",
+    "dpkg": "passed with owner mapping in a disposable root",
+    "make_noop": "passed",
+    "missing_module_rebuild": "passed"
+  },
+  "benchmark": {
+    "unit": "nanoseconds per public callback",
+    "logical_cpu": 2,
+    "warmup": 10000,
+    "rounds": 9,
+    "calls_per_round": 200000,
+    "statistic": "median, with minima and maxima",
+    "profiles": {
+      "portable": {
+        "old": {
+          "module_bytes": 14304,
+          "module_sha256": "7b44b40a14c53321854a518a4348c742df70b27199c70d1d7c269aaacb7aa70a",
+          "guide_bytes": 4987,
+          "archive_bytes": 7568
+        },
+        "new": {
+          "module_bytes": 13504,
+          "module_sha256": "7a09142f68db52b23b936ddbc15a832b348bcf7d281423afd91e63ff9edaf0e2",
+          "guide_bytes": 4250,
+          "archive_bytes": 7576
+        },
+        "samples": [
+          {
+            "case": "format-default",
+            "base_ns": 167.43,
+            "new_ns": 60.94,
+            "speedup": 2.75,
+            "base_min": 144.82,
+            "base_max": 337.48,
+            "new_min": 56.2,
+            "new_max": 276.57
+          },
+          {
+            "case": "format-en_AU",
+            "base_ns": 215.55,
+            "new_ns": 57.8,
+            "speedup": 3.73,
+            "base_min": 171.61,
+            "base_max": 277.27,
+            "new_min": 55.42,
+            "new_max": 84.92
+          },
+          {
+            "case": "format-zh_CN",
+            "base_ns": 130.94,
+            "new_ns": 50.07,
+            "speedup": 2.61,
+            "base_min": 123.6,
+            "base_max": 207.98,
+            "new_min": 43.77,
+            "new_max": 148.39
+          },
+          {
+            "case": "format-zh-Hant",
+            "base_ns": 114.61,
+            "new_ns": 45.38,
+            "speedup": 2.53,
+            "base_min": 106.52,
+            "base_max": 124.27,
+            "new_min": 44.56,
+            "new_max": 51.09
+          },
+          {
+            "case": "format-ja",
+            "base_ns": 119.12,
+            "new_ns": 44.43,
+            "speedup": 2.68,
+            "base_min": 115.09,
+            "base_max": 189.82,
+            "new_min": 43.8,
+            "new_max": 57.02
+          },
+          {
+            "case": "format-ru",
+            "base_ns": 213.2,
+            "new_ns": 78.91,
+            "speedup": 2.7,
+            "base_min": 184.41,
+            "base_max": 329.86,
+            "new_min": 71.11,
+            "new_max": 84.79
+          },
+          {
+            "case": "next-tick",
+            "base_ns": 9.15,
+            "new_ns": 8.54,
+            "speedup": 1.07,
+            "base_min": 8.81,
+            "base_max": 11.1,
+            "new_min": 7.68,
+            "new_max": 10.52
+          }
+        ]
+      },
+      "aggressive": {
+        "old": {
+          "module_bytes": 14304,
+          "module_sha256": "6d749e43dae1f86a6cacbb905f4778e5e3f65963205720f5596c93b207c179fe",
+          "guide_bytes": 4987,
+          "archive_bytes": 8152
+        },
+        "new": {
+          "module_bytes": 13504,
+          "module_sha256": "4f0981f89e7efa6780972e68125223751452f616822c0ccc9b274b46f79c2b33",
+          "guide_bytes": 4250,
+          "archive_bytes": 8332
+        },
+        "samples": [
+          {
+            "case": "format-default",
+            "base_ns": 105.83,
+            "new_ns": 58.9,
+            "speedup": 1.8,
+            "base_min": 95.94,
+            "base_max": 122.83,
+            "new_min": 54.42,
+            "new_max": 74.31
+          },
+          {
+            "case": "format-en_AU",
+            "base_ns": 117.02,
+            "new_ns": 60.48,
+            "speedup": 1.93,
+            "base_min": 104.01,
+            "base_max": 134.42,
+            "new_min": 56.18,
+            "new_max": 71.16
+          },
+          {
+            "case": "format-zh_CN",
+            "base_ns": 106.98,
+            "new_ns": 46.07,
+            "speedup": 2.32,
+            "base_min": 104.34,
+            "base_max": 118.69,
+            "new_min": 43.21,
+            "new_max": 57.95
+          },
+          {
+            "case": "format-zh-Hant",
+            "base_ns": 106.38,
+            "new_ns": 47.84,
+            "speedup": 2.22,
+            "base_min": 92.52,
+            "base_max": 430.14,
+            "new_min": 43.79,
+            "new_max": 59.43
+          },
+          {
+            "case": "format-ja",
+            "base_ns": 99.5,
+            "new_ns": 49.26,
+            "speedup": 2.02,
+            "base_min": 90.36,
+            "base_max": 125.85,
+            "new_min": 45.28,
+            "new_max": 60.63
+          },
+          {
+            "case": "format-ru",
+            "base_ns": 131.63,
+            "new_ns": 76.03,
+            "speedup": 1.73,
+            "base_min": 126.77,
+            "base_max": 153.97,
+            "new_min": 70.39,
+            "new_max": 95.66
+          },
+          {
+            "case": "next-tick",
+            "base_ns": 7.4,
+            "new_ns": 7.79,
+            "speedup": 0.95,
+            "base_min": 6.98,
+            "base_max": 8.71,
+            "new_min": 7.07,
+            "new_max": 8.9
+          }
+        ]
+      }
     }
-  ],
-  "common_modified": false,
-  "limitation": "These checks qualify the source copy on the recorded Linux host. No new historical audit, cross-platform release, installer, package handover, or release artifact is claimed."
+  }
 }

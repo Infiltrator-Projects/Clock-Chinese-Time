@@ -1,0 +1,17 @@
+existing	C POSIX en en_AU.UTF-8 en-GB zhx jaunty fra zz z	Zǐ hour	Zǐ|Hour	Zǐ, first half	Zǐ|first half	Zǐ, second half	Zǐ|second half
+existing	zh zh_CN zh-Hans-CN zh_SG.UTF-8 zh-Hans zh_CN.UTF-8	子时	子|时	子初	子|初	子正	子|正
+existing	zh_HK zh_TW.UTF-8 zh-MO zh-Hant zh-Hant-CN zh_CN@Hant ja ja_JP.UTF-8	子時	子|時	子初	子|初	子正	子|正
+existing	de de_DE.UTF-8	Zǐ-Stunde	Zǐ|Stunde	Zǐ, erste Hälfte	Zǐ|erste Hälfte	Zǐ, zweite Hälfte	Zǐ|zweite Hälfte
+existing	es es-MX	Hora Zǐ	Zǐ|Hora	Zǐ, primera mitad	Zǐ|primera mitad	Zǐ, segunda mitad	Zǐ|segunda mitad
+existing	fr fr_FR.UTF-8	Heure Zǐ	Zǐ|Heure	Zǐ, première moitié	Zǐ|première moitié	Zǐ, seconde moitié	Zǐ|seconde moitié
+existing	it it-IT	Ora Zǐ	Zǐ|Ora	Zǐ, prima metà	Zǐ|prima metà	Zǐ, seconda metà	Zǐ|seconda metà
+existing	pt pt_BR	Hora Zǐ	Zǐ|Hora	Zǐ, primeira metade	Zǐ|primeira metade	Zǐ, segunda metade	Zǐ|segunda metade
+existing	ru ru_RU.UTF-8	Час Zǐ	Zǐ|Час	Zǐ, первая половина	Zǐ|первая половина	Zǐ, вторая половина	Zǐ|вторая половина
+variants	zh-Hans-TW zh-hans-HK zh_TW.UTF-8@Hans zh_CN@noTW zh-CN-x-Hant zh-TWIST zh-MOON zh-x-HK ZH-cn	子时	子|时	子初	子|初	子正	子|正
+variants	ZH-TW zh-hant zh-tw zh-hk zh-mo zh_CN.utf8@hant JA-jp Zh-HaNt-CN	子時	子|時	子初	子|初	子正	子|正
+variants	DE-at	Zǐ-Stunde	Zǐ|Stunde	Zǐ, erste Hälfte	Zǐ|erste Hälfte	Zǐ, zweite Hälfte	Zǐ|zweite Hälfte
+variants	Es-ES	Hora Zǐ	Zǐ|Hora	Zǐ, primera mitad	Zǐ|primera mitad	Zǐ, segunda mitad	Zǐ|segunda mitad
+variants	FR_ca	Heure Zǐ	Zǐ|Heure	Zǐ, première moitié	Zǐ|première moitié	Zǐ, seconde moitié	Zǐ|seconde moitié
+variants	IT-IT	Ora Zǐ	Zǐ|Ora	Zǐ, prima metà	Zǐ|prima metà	Zǐ, seconda metà	Zǐ|seconda metà
+variants	PT-br	Hora Zǐ	Zǐ|Hora	Zǐ, primeira metade	Zǐ|primeira metade	Zǐ, segunda metade	Zǐ|segunda metade
+variants	Ru-ru	Час Zǐ	Zǐ|Час	Zǐ, первая половина	Zǐ|первая половина	Zǐ, вторая половина	Zǐ|вторая половина

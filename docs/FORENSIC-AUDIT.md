@@ -1,15 +1,13 @@
-# Traditional Chinese Double-Hour Clock: forensic audit, 27 October 2026
+# Findings from the 1.0.11 comparison
 
-The provider was built and exercised independently on Linux x86-64 with GCC 13, GLib 2.80 and ICU 74.2 where applicable. Compilation, ABI integrity, model conformance and historical authority are separate findings.
+The [C provider](https://github.com/Infiltrator-Projects/Clock-Chinese-Time/blob/44f34318e9dd5aa3dd36ef98f1ecec146a4da034/src/provider.c) and its replacement implement the same local civil model. Both pass the complete day and boundary comparisons. Zǐ already began correctly at 23:00.
 
-`make check` runs 84 baseline regression cases plus 80 independently sourced model fixtures. Calendar providers also check the failure-output contract. The broader audit used the counts and limits in [FORENSIC-AUDIT.json](../FORENSIC-AUDIT.json).
+| Observation | Consequence | Change in 1.0.12 |
+| --- | --- | --- |
+| The original renderer assembled a temporary string with `snprintf` and copied it to the caller. | The shipped package required libc6 and the module imported libc symbols. | The renderer checks the total byte count then writes the final UTF-8 segments directly. |
+| Language comparisons were case-sensitive. Region selection searched the entire locale for substrings. | `ZH-TW` fell back to English. `zh-Hans-TW` selected traditional writing despite the explicit simplified script. | Match complete tokens case-insensitively and prefer explicit scripts. |
+| The original fixture collection had 72 default-language readings, 80 Traditional Chinese readings and 12 timers. | The other translations and script precedence could change without failing those tests. | Retain all four fixture files and add an independent table with 59 language-tag cases. |
+| The previous authority-only command ran zero fixtures in the baseline configuration. | A successful exit provided no extra model evidence. | The replacement runs the regular suite plus an offset sweep that verifies exact nonzero totals. |
+| The previous manifest and architecture page still described earlier Common versions. | Their version references disagreed with the gitlink. | Document the existing 1.19.98 pin and link the [historical record](../SOURCE.md). |
 
-## Accuracy boundaries and unresolved findings
-
-- Finite sampled checks establish only the stated model/ranges. They do not certify every historical region, all translations, every host ICU/CLDR release, or another operating system/architecture.
-
-## Provenance and reproducibility
-
-The original Common 1.19.78 source remains unchanged. Source-manifest hashes describe the initial extraction; subsequent corrections are recorded by Git and this audit. Original copy-comparison results are historical evidence of the extraction, not a claim that corrected code remains behavior-identical to Common.
-
-Relevant authorities: [calendrical](https://reingold.co/calendars.shtml), [convertdate](https://convertdate.readthedocs.io/), [ICU](https://unicode-org.github.io/icu/userguide/datetime/calendar/), [NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF), [USNO](https://aa.usno.navy.mil/faq/GAST), [NAOJ](https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC02FCCEBCCC0A4C8C6FCCAEB.html), [BWC](https://bahai-library.com/pdf/uhj/uhj_bahai_dates_172-221.pdf), [HKO](https://www.hko.gov.hk/en/gts/time/conversion.htm), [KASI](https://astro.kasi.re.kr/life/pageView/5?search_year=2017&search_month=02&search_dp=1&search_check=G), [HijriDate](https://hijridate.readthedocs.io/en/stable/background.html), [Persian](https://github.com/unicode-org/icu/blob/main/icu4c/source/i18n/persncal.cpp).
+The extended language cases are explicit product choices. Their distribution cannot predict how often a user would encounter an affected tag. [Results and scope](COMPARISON.md).
