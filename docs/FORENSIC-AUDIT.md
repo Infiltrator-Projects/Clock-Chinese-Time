@@ -1,3 +1,5 @@
+> Historical record from an earlier revision. Its test paths, dependencies and results belong to that revision. See the [current reference and test scope](reference/COVERAGE.md).
+
 # Findings from the 1.0.11 comparison
 
 The [C provider](https://github.com/Infiltrator-Projects/Clock-Chinese-Time/blob/44f34318e9dd5aa3dd36ef98f1ecec146a4da034/src/provider.c) and its replacement implement the same local civil model. Both pass the complete day and boundary comparisons. Zǐ already began correctly at 23:00.

@@ -1,24 +1,17 @@
-# Architecture
+# Traditional Chinese Double-Hour Clock · architecture
 
-| Component | Responsibility |
-| --- | --- |
-| Application | Supplies instant, current offset, tag, layout and granularity. Schedules refreshes and handles external changes. |
-| Common | Provides the existing resource ABI, loader, validation and generic conversion to local microseconds of day. |
-| [Provider](../src/provider.cpp) | Publishes constant metadata and the immutable operation table. Validates arguments at the ABI boundary. |
-| [Clock](../src/clock.hpp) | Maps the local phase to an Earthly Branch and first or second hour. Calculates the next visible boundary. |
-| [Language selection](../src/locale.hpp) | Resolves complete primary, script and region tokens, including a bounded POSIX codeset scan. |
-| [Formatter](../src/format.hpp) | Combines the selected branch, separator and label in caller-owned storage. |
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-## Interface and lifetime
+## Provider interface
 
-The shared object exports only `infiltratr_temporal_resource_metadata_v1` and `infiltratr_temporal_clock_provider_v1` with C linkage and the original `CLOCK_RESOURCE_1` symbol version. The host's `supports_seconds` field continues to signal the choice of two granularities. No C++ objects or exceptions cross the interface.
+The module is `Traditional Chinese Double-Hour Clock.so`. Its stable identifier is `chinese-time`. The precise C declarations are included in [the interface snapshot](../interface/infiltratr/temporal_clock_resource.h) and the [resource metadata header](../interface/infiltratr/temporal_resource.h), taken from Common commit `d86d4861c71677421f9e2ce2eb9899d02f3164ed`. Common supplies declarations. The published temporal provider ABI is version 1. Common’s filesystem version number is independent of this contract.
 
-The provider owns no mutable state. Its UTF-8 data lives in constant arrays. A compile-time constructor checks literal lengths and stores bytes next to their lengths. The table has no per-word pointers to relocate. The compiler can discard unused Common code when linking the static archive. The installed module has no startup procedures, external imports or heap requirements.
+Export exactly `infiltratr_temporal_resource_metadata_v1` and `infiltratr_temporal_clock_provider_v1` with C linkage. Both functions take no arguments and return pointers to immutable, process-lifetime tables. Use the native structure sizes including padding and ABI number 1. The metadata kind is 2. Set ID, exact display name `Traditional Chinese Double-Hour Clock` and the flags below. Use the same ID in the callback table. Apply the CLOCK_RESOURCE_1 symbol version.
 
-## Failure behaviour
+The metadata flags in order are supports_seconds=true, requires_latitude=false and requires_longitude=false. A fine setting can mean an extra subdivision rather than an SI second. Pass finite coordinate placeholders even for unused fields. For required coordinates enforce −90…90 degrees latitude and −180…180 degrees longitude, inclusive. Refuse missing required coordinates. A valid location with no crossing follows the unavailable rule. An invalid input reports failure.
 
-Direct calls require a valid provider pointer and finite coordinate values, matching the public wrapper. Any finite coordinates give the same reading. A missing destination, zero capacity or insufficient room including the NUL fails before the clock writes to the output. A successful length excludes the NUL. Callers may omit the length. Failed timing calls preserve their destination.
+The clock table stores size, version, clock ID, format and next_tick. Format takes self, locale, U, Z, fine, vertical, latitude, longitude, destination, capacity and optional length. Next_tick takes self, U, Z, fine, latitude, longitude and the output address of an unsigned 32-bit millisecond delay. Layout does not affect the timer. Keep computations re-entrant.
 
-## Build behaviour
+### Buffer and failure contract
 
-The Makefile tracks the actual shared object, including spaces in its name. Common's own build determines which archive members need updates. A configuration change invalidates the option stamp. During aggressive builds only the temporary training executable collects profiles. The final link uses the measured data and excludes the profiling runtime.
+A successful text return writes UTF-8, one NUL terminator and, if requested, the byte count excluding that terminator. Compute the entire length before writing. For a label requiring n bytes, n bytes of storage must fail and n+1 must succeed. Leave all outputs, lengths and guard bytes untouched on failure. Use caller-owned storage and avoid exceptions across the C boundary. Reject missing mandatory output pointers and guard arithmetic before committing results.

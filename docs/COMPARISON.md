@@ -1,3 +1,5 @@
+> These timings describe a prior release. For the current workload see the [benchmark procedure](reference/REBUILD.md).
+
 # Clock-Chinese-Time 1.0.11 and 1.0.12
 
 The C++20 provider formats each tested language more quickly, keeps the established readings and removes the last runtime library dependency. Calculating the next visible change took about the same time. Both versions already handled the Zǐ interval across midnight correctly.
