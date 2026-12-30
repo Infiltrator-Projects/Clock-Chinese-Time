@@ -4,6 +4,7 @@ The twelve Earthly Branches name successive two-hour intervals. Zǐ straddles mi
 
 The InfiltratorOS clock resource `chinese-time` implements the rules in the [Traditional Chinese Double-Hour Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
+- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=13) from page 13
 - [Source history](SOURCE.md)
 
 ## Build and verify
