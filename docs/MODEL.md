@@ -1,6 +1,6 @@
 # Traditional Chinese Double-Hour Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 The twelve Earthly Branches name successive two-hour intervals. Zǐ straddles midnight and Wǔ straddles noon. Half-hour terminology in the context of a double hour refers here to one of its two complete civil hours. A calendar’s day rollover is a separate choice.
 

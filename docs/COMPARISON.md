@@ -1,4 +1,4 @@
-> These timings describe a prior release. For the current workload see the [benchmark procedure](reference/REBUILD.md).
+> These timings describe a prior release. For the current workload see the [benchmark procedure](GUIDE.pdf).
 
 # Clock-Chinese-Time 1.0.11 and 1.0.12
 
