@@ -23,3 +23,7 @@ The portable resource is `build/Traditional Chinese Double-Hour Clock.so`. Use `
 ## Model boundary
 
 No seasonal adjustment, local solar correction or interpretation of a horoscope is performed. The caller’s civil offset defines the whole phase.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Traditional Chinese Double-Hour.so` and `/System/Resources/Manuals/Clocks/Traditional Chinese Double-Hour.pdf`. The package identifier remains `clock-chinese-time`.
